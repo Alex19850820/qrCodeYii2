@@ -1,0 +1,8 @@
+RewriteEngine On
+
+# Если файл или директория существуют — отдаём их напрямую
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Все остальные запросы перенаправляем в index.php
+RewriteRule ^(.*)$ index.php [L]
